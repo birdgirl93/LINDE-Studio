@@ -780,10 +780,10 @@ body.lightbox-open {
 /* HOMEPAGE STUDIO DISCIPLINES */
 .studio-disciplines {
   display: block;
-  width: 80%;
+  width: 100%;
   max-width: none;
   text-align: center;
-  font-size: clamp(18px, 3vw, 42px);
+  font-size: clamp(18px, 2.8vw, 42px);
   font-weight: 400;
   letter-spacing: 0.11em;
   text-transform: uppercase;
