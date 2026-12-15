@@ -29,3 +29,65 @@ if ("IntersectionObserver" in window) {
 }
 
 document.querySelectorAll(".project-image").forEach(button => button.addEventListener("click", () => button.setAttribute("aria-pressed", button.getAttribute("aria-pressed") !== "true")));
+
+// FULLSCREEN IMAGE LIGHTBOX
+
+const lightbox = document.createElement("dialog");
+
+lightbox.className = "lightbox";
+lightbox.setAttribute("aria-label", "Enlarged project image");
+
+lightbox.innerHTML = `
+  <button class="lightbox-close"
+          aria-label="Close image">×</button>
+  <img src="" alt="">
+`;
+
+document.body.appendChild(lightbox);
+
+const lightboxImage = lightbox.querySelector("img");
+const lightboxClose = lightbox.querySelector(".lightbox-close");
+
+document.querySelectorAll(".project-image").forEach(project => {
+
+  project.addEventListener("click", event => {
+
+    event.preventDefault();
+
+    const primary = project.querySelector(".image-primary");
+    const hover = project.querySelector(".image-hover");
+
+    // Enlarge whichever image is currently visible
+    const activeImage =
+      hover && parseFloat(getComputedStyle(hover).opacity) > 0.5
+        ? hover
+        : primary;
+
+    if (!activeImage) return;
+
+    lightboxImage.src = activeImage.currentSrc || activeImage.src;
+    lightboxImage.alt = activeImage.alt || primary?.alt || "Project image";
+
+    lightbox.showModal();
+    document.body.classList.add("lightbox-open");
+
+  });
+
+});
+
+// Close using the X button
+lightboxClose.addEventListener("click", () => {
+  lightbox.close();
+});
+
+// Close by clicking outside the image
+lightbox.addEventListener("click", event => {
+  if (event.target === lightbox) {
+    lightbox.close();
+  }
+});
+
+// Restore scrolling when closed, including via Escape
+lightbox.addEventListener("close", () => {
+  document.body.classList.remove("lightbox-open");
+});
