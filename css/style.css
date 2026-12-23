@@ -3,11 +3,16 @@
 
 /* 01. Design variables and global styles */
 :root {
-  --ink: #242d29;
-  --paper: #f4f1e9;
-  --muted: #62655d;
-  --accent: #a84e3d;
-  --line: rgba(36,45,41,.22);
+  --ink: #090a0a;
+  --paper-home: #ffffff;
+  --paper-ethos: #ffffff;
+  --paper-services: #ffffff;
+  --paper-about: #ffffff;
+  --header-yellow: #f5df80;
+  --muted: #282625;
+  --accent: #1100ff;
+  --accent2: #00ddff;
+  --line: rgba(0, 0, 0, 0.22);
   --gutter: clamp(22px,5vw,76px);
 }
 
@@ -49,8 +54,9 @@ a {
 }
 
 .site-header.scrolled {
-  background: rgba(244,241,233,.96);
+  background: color-mix(in srgb, var(--paper) 75%, transparent);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   padding-top: 11px;
   padding-bottom: 11px;
   box-shadow: 0 1px 0 var(--line);
@@ -279,7 +285,7 @@ a {
 /* 07. Closing section and footer */
 .closing {
   padding: 100px var(--gutter) 125px;
-  background: #d8e4dc;
+  background: #00fffb;
 }
 
 .closing h2 {
@@ -594,7 +600,7 @@ footer {
 }
 
 .service-bubble {
-  border: 2px solid var(--accent);
+  border: 1px solid var(--accent2);
   border-radius: 30px;
   padding: clamp(25px,4vw,55px);
   min-height: 220px;
@@ -624,6 +630,7 @@ footer {
 .portrait img {
   width: 100%;
   display: block;
+  border: .22px solid var(--accent2);
 }
 
 .portrait figcaption {
@@ -973,4 +980,37 @@ html {
   max-width: 1500 px;
   margin-left: auto;
   margin-right: auto;
+}
+
+/* SECONDARY ACCENT COLOR */
+
+.accent2 {
+  color: var(--accent2);
+}
+
+.accent2-bg {
+  background-color: var(--accent2);
+  color: var(--paper);
+}
+
+.accent2-border {
+  border-color: var(--accent2);
+}
+
+/* PAGE-SPECIFIC BACKGROUND COLORS */
+
+body.page-home {
+  --paper: var(--paper-home);
+}
+
+body.page-ethos {
+  --paper: var(--paper-ethos);
+}
+
+body.page-services {
+  --paper: var(--paper-services);
+}
+
+body.page-about {
+  --paper: var(--paper-about);
 }
